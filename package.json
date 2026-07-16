@@ -1,0 +1,28 @@
+{
+  "name": "hotel-qr-code",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Luxury hotel/restaurant QR table-ordering system — customer app, admin dashboard, and API",
+  "workspaces": [
+    "server",
+    "client",
+    "admin"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT,ADMIN -c blue,green,magenta \"npm run dev -w server\" \"npm run dev -w client\" \"npm run dev -w admin\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "dev:admin": "npm run dev -w admin",
+    "seed": "npm run seed -w server",
+    "build:client": "npm run build -w client",
+    "build:admin": "npm run build -w admin",
+    "build": "npm run build:client && npm run build:admin",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

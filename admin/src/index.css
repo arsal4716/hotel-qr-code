@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-luxe-black: #0b0b0f;
+  --color-luxe-gold: #d4af37;
+  --color-luxe-navy: #0f1b3d;
+  --color-luxe-white: #f8f7f4;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-luxe-black text-luxe-white font-sans antialiased;
+    background-image: radial-gradient(circle at 10% 0%, rgba(212, 175, 55, 0.08), transparent 40%),
+      radial-gradient(circle at 90% 100%, rgba(15, 27, 61, 0.6), transparent 45%);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0b0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a33;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d4af37;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/[0.04] border border-white/10 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.45)];
+  }
+
+  .luxe-btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed bg-luxe-gold text-luxe-black hover:brightness-110 shadow-[0_0_20px_rgba(212,175,55,0.25)];
+  }
+
+  .luxe-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed bg-white/5 text-white hover:bg-white/10 border border-white/10;
+  }
+
+  .luxe-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20;
+  }
+
+  .luxe-input {
+    @apply w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-sm text-white placeholder-white/30 outline-none focus:border-luxe-gold/60 focus:ring-2 focus:ring-luxe-gold/20 transition-colors;
+  }
+
+  .luxe-label {
+    @apply block text-xs uppercase tracking-wider text-white/50 mb-1.5 font-medium;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
