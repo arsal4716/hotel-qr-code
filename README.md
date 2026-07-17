@@ -61,8 +61,20 @@ password: Admin@123
 ### Trying it out
 
 1. Open the admin dashboard, log in, go to **Tables** and note the seeded table numbers (or add one).
-2. Visit `http://localhost:5173/table/1` (swap `1` for a seeded table number) to see the customer flow — this is what scanning that table's QR code opens.
+2. Visit `http://localhost:5173/` — it prompts for a table number (there's no real QR scanner in dev) and sends you to `/table/:tableNumber`, which is what scanning that table's QR code opens directly.
 3. Place an order from the customer app; watch it land instantly on the admin **Orders** page and the **Kitchen** board via Socket.IO, and advance its status — the customer's order-status page updates live.
+
+## Troubleshooting
+
+- **Windows: `Cannot find native binding` / `Cannot find module '@rolldown/binding-win32-x64-msvc'` when running `npm run dev` or `npm run build` in `client/` or `admin/`.** This is an [upstream npm bug](https://github.com/npm/cli/issues/4828) with optional platform-specific dependencies (Vite 8's Rolldown bundler ships a native binding per OS/arch) not resolving correctly when `package-lock.json` was generated on a different platform. Fix with either:
+  ```bash
+  npm install -D @rolldown/binding-win32-x64-msvc   # quick fix, inside client/ or admin/
+  ```
+  or, for a clean slate:
+  ```bash
+  rm -rf node_modules package-lock.json
+  npm install
+  ```
 
 ## Production builds
 
